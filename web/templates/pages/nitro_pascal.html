@@ -1,0 +1,31 @@
+{{define "nitro_pascal"}}{{template "base" .}}{{end}}
+
+{{define "head-extra"}}
+<link rel="stylesheet" href="/static/css/pages/nitro-pascal.css">
+{{end}}
+
+{{define "content"}}
+<div class="nitro-pascal-page">
+  <section class="nitro-pascal-hero" aria-labelledby="nitro-pascal-title">
+    <p class="eyebrow">Em construção</p>
+    <h1 id="nitro-pascal-title">Nitro Pascal</h1>
+    <p class="nitro-pascal-lead">Um espaço para explorar Pascal, reunir exemplos e registrar experimentos.</p>
+    <p>Estamos preparando os primeiros conteúdos. Por enquanto, começamos com um olá.</p>
+  </section>
+
+  <section class="nitro-pascal-panel" aria-labelledby="nitro-pascal-example-title">
+    <h2 id="nitro-pascal-example-title">Primeiro programa</h2>
+    <p>Um exemplo simples em Pascal para abrir os trabalhos.</p>
+    <pre tabindex="0" aria-label="Exemplo de código Pascal"><code>program OlaNitro;
+
+begin
+  WriteLn('Olá, Nitro Pascal!');
+end.</code></pre>
+  </section>
+
+  <section class="nitro-pascal-panel" aria-labelledby="nitro-pascal-next-title">
+    <h2 id="nitro-pascal-next-title">O que vem por aqui</h2>
+    <p>Introdução, exemplos e notas de desenvolvimento serão adicionados aos poucos.</p>
+  </section>
+</div>
+{{end}}

@@ -1,0 +1,49 @@
+.nitro-pascal-page {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 6vw, 5rem) 1.25rem;
+  color: var(--stone-900);
+}
+
+.nitro-pascal-hero {
+  margin-bottom: 2.5rem;
+}
+
+.nitro-pascal-hero h1 {
+  margin-block: 0.75rem 1rem;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1.1;
+}
+
+.nitro-pascal-lead {
+  font-size: 1.25rem;
+}
+
+.nitro-pascal-page p {
+  line-height: 1.7;
+}
+
+.nitro-pascal-panel {
+  margin-top: 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--stone-300);
+  border-radius: 1rem;
+  background: var(--surface-solid, #fff);
+}
+
+.nitro-pascal-panel h2 {
+  margin-top: 0;
+}
+
+.nitro-pascal-panel pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--stone-300);
+  border-radius: 0.5rem;
+  line-height: 1.6;
+}
+
+.nitro-pascal-panel pre:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
