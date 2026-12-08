@@ -9,7 +9,7 @@ import (
 	"time"
 )
 
-func TestNitroPascalTemplateRendersWithSharedLayout(t *testing.T) {
+func TestNitroPascalTemplateRendersStandaloneRetroPage(t *testing.T) {
 	renderer, err := NewRenderer(filepath.Join("..", "..", "..", "web", "templates"))
 	if err != nil {
 		t.Fatal(err)
@@ -27,13 +27,18 @@ func TestNitroPascalTemplateRendersWithSharedLayout(t *testing.T) {
 	for _, expected := range []string{
 		`<h1 id="nitro-pascal-title">Nitro Pascal</h1>`,
 		`/static/css/pages/nitro-pascal.css`,
-		`program OlaNitro;`,
-		`Em construção`,
-		`class="site-brand"`,
+		`OlaNitro;`,
+		`STATUS: EM CONSTRUÇÃO`,
+		`class="dos-menu"`,
 		`<footer`,
 	} {
 		if !strings.Contains(recorder.Body.String(), expected) {
 			t.Errorf("rendered page missing %q", expected)
+		}
+	}
+	for _, unwanted := range []string{"/static/css/main.css", "/static/js/theme.js", `class="site-brand"`, `class="site-footer"`} {
+		if strings.Contains(recorder.Body.String(), unwanted) {
+			t.Errorf("standalone page includes shared blog styling: %q", unwanted)
 		}
 	}
 }

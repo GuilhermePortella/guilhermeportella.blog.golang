@@ -1,49 +1,89 @@
-.nitro-pascal-page {
-  max-width: 56rem;
-  margin-inline: auto;
-  padding: clamp(2rem, 6vw, 5rem) 1.25rem;
-  color: var(--stone-900);
-}
-
-.nitro-pascal-hero {
-  margin-bottom: 2.5rem;
-}
-
-.nitro-pascal-hero h1 {
-  margin-block: 0.75rem 1rem;
-  font-size: clamp(2.5rem, 7vw, 4.5rem);
-  line-height: 1.1;
-}
-
-.nitro-pascal-lead {
-  font-size: 1.25rem;
-}
-
-.nitro-pascal-page p {
-  line-height: 1.7;
-}
-
-.nitro-pascal-panel {
-  margin-top: 1.25rem;
-  padding: clamp(1rem, 3vw, 2rem);
-  border: 1px solid var(--stone-300);
-  border-radius: 1rem;
-  background: var(--surface-solid, #fff);
-}
-
-.nitro-pascal-panel h2 {
-  margin-top: 0;
-}
-
-.nitro-pascal-panel pre {
-  overflow-x: auto;
-  padding: 1rem;
-  border: 1px solid var(--stone-300);
-  border-radius: 0.5rem;
+/* Paleta própria: esta página não depende dos temas do blog. */
+:root {
+  color-scheme: dark;
+  font-family: "Lucida Console", "Courier New", monospace;
+  font-size: 16px;
   line-height: 1.6;
+  color: #fff;
+  background: #000084;
 }
 
-.nitro-pascal-panel pre:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+a:focus-visible, pre:focus-visible {
+  outline: 2px solid #ffff55;
+  outline-offset: 4px;
+}
+::selection { background: #aaa; color: #000084; }
+.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 2; }
+.skip-link:focus { top: 3rem; background: #000; padding: 0.5rem; }
+.dos-desktop { min-height: 100svh; display: flex; flex-direction: column; }
+.dos-menu, .dos-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.35rem 1.25rem;
+  background: #aaa;
+  color: #000;
+}
+.dos-menu { box-shadow: 0 4px 0 #000; }
+.dos-menu nav { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; margin-right: auto; }
+.dos-menu a, .dos-footer a { text-decoration: none; }
+.dos-menu a:hover, .dos-footer a:hover { background: #000084; color: #fff; }
+.dos-menu a::first-letter { color: #840000; }
+.dos-menu a:focus-visible, .dos-footer a:focus-visible { outline-color: #000084; }
+.dos-menu-label { font-weight: bold; letter-spacing: 0.12em; }
+.dos-workspace { width: min(100%, 1180px); margin: auto; padding: 2.5rem 1.5rem 1rem; }
+.dos-window {
+  border: 3px double #aaa;
+  background: #0000a8;
+  box-shadow: 8px 8px 0 #000042;
+  min-width: 0;
+  scroll-margin-top: 1rem;
+}
+.dos-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #aaa;
+  padding: 0.1rem 0.65rem;
+  color: #fff;
+}
+.dos-titlebar h2 { margin: 0; font-size: 1rem; font-weight: normal; }
+.dos-window-body { padding: clamp(1rem, 3vw, 2rem); }
+.dos-window-body > :first-child { margin-top: 0; }
+.dos-window-body > :last-child { margin-bottom: 0; }
+.dos-kicker { color: #55ffff; font-size: 0.8rem; letter-spacing: 0.12em; }
+h1 { margin: 0; color: #ffff55; font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.2; letter-spacing: -0.06em; text-shadow: 3px 3px #000; }
+.dos-tagline { color: #fff; font-weight: bold; }
+.dos-welcome .dos-window-body > p { max-width: 75ch; }
+.dos-prompt { color: #55ffff; padding-top: 0.75rem; overflow-wrap: anywhere; }
+.dos-cursor { margin-left: 0.5ch; color: #ffff55; }
+.dos-columns { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem; margin-top: 1.75rem; }
+.dos-editor { display: flex; flex-direction: column; }
+.dos-editor-heading, .dos-editor-status { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 1rem; color: #55ffff; font-size: 0.8rem; }
+.dos-editor pre { flex: 1; margin: 0; padding: 1.25rem; overflow-x: auto; line-height: 1.8; tab-size: 2; }
+.dos-editor code { font: inherit; }
+.syntax-keyword { color: #fff; font-weight: bold; }
+.syntax-comment { color: #55ffff; }
+.syntax-string { color: #ffff55; }
+.dos-editor-status { border-top: 1px solid #aaa; }
+.dos-label { color: #ffff55; font-weight: bold; font-size: 0.85rem; }
+.dos-about h3 { font-size: 1rem; color: #55ffff; }
+.dos-about ul { padding-left: 1.25rem; list-style-type: square; }
+.dos-muted { color: #aaa; font-size: 0.85rem; }
+.dos-session { margin: 1.5rem 0 0; color: #aaa; font-size: 0.75rem; text-align: right; }
+.dos-footer { margin-top: 1.5rem; font-size: 0.85rem; }
+.dos-footer strong { color: #000084; }
+@media (max-width: 700px) {
+  .dos-columns { grid-template-columns: 1fr; }
+  .dos-menu-label { display: none; }
+  .dos-workspace { padding: 1.5rem 0.75rem 0.75rem; }
+  .dos-menu nav { gap: 1.25rem; }
+  .dos-editor pre { padding: 1rem 0.65rem; font-size: 0.85rem; }
+  .dos-session { text-align: left; }
 }
