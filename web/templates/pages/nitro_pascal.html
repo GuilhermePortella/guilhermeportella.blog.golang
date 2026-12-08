@@ -1,31 +1,73 @@
-{{define "nitro_pascal"}}{{template "base" .}}{{end}}
+{{define "nitro_pascal"}}
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Um espaço para explorar Pascal, reunir exemplos e registrar experimentos.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nitro Pascal</title>
+  <link rel="stylesheet" href="/static/css/pages/nitro-pascal.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o editor</a>
+  <div class="dos-desktop">
+    <header class="dos-menu">
+      <span class="dos-mark" aria-hidden="true">≡</span>
+      <nav aria-label="Navegação Nitro Pascal">
+        <a href="#inicio">Início</a>
+        <a href="#exemplo">Código</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+      <span class="dos-menu-label">NITRO PASCAL</span>
+    </header>
 
-{{define "head-extra"}}
-<link rel="stylesheet" href="/static/css/pages/nitro-pascal.css">
-{{end}}
+    <main id="conteudo" class="dos-workspace">
+      <section id="inicio" class="dos-window dos-welcome" aria-labelledby="nitro-pascal-title">
+        <div class="dos-titlebar"><span aria-hidden="true">[■]</span><span>WELCOME.TXT</span><span aria-hidden="true">↕</span></div>
+        <div class="dos-window-body">
+          <p class="dos-kicker">PASCAL • CÓDIGO • EXPERIMENTOS</p>
+          <h1 id="nitro-pascal-title">Nitro Pascal</h1>
+          <p class="dos-tagline">Boas ideias também cabem em modo texto.</p>
+          <p>Um espaço para explorar Pascal, reunir exemplos e registrar experimentos. Entre, puxe uma cadeira e abra o editor.</p>
+          <p class="dos-prompt"><span aria-hidden="true">C:\NITRO&gt;</span> construindo o próximo programa<span class="dos-cursor" aria-hidden="true">█</span></p>
+        </div>
+      </section>
 
-{{define "content"}}
-<div class="nitro-pascal-page">
-  <section class="nitro-pascal-hero" aria-labelledby="nitro-pascal-title">
-    <p class="eyebrow">Em construção</p>
-    <h1 id="nitro-pascal-title">Nitro Pascal</h1>
-    <p class="nitro-pascal-lead">Um espaço para explorar Pascal, reunir exemplos e registrar experimentos.</p>
-    <p>Estamos preparando os primeiros conteúdos. Por enquanto, começamos com um olá.</p>
-  </section>
+      <div class="dos-columns">
+        <section id="exemplo" class="dos-window dos-editor" aria-labelledby="nitro-pascal-example-title">
+          <div class="dos-titlebar"><span aria-hidden="true">[■]</span><h2 id="nitro-pascal-example-title">OLA.PAS</h2><span aria-hidden="true">↕</span></div>
+          <div class="dos-editor-heading"><span>Primeiro programa</span><span>Pascal</span></div>
+          <pre tabindex="0" aria-label="Exemplo de código Pascal"><code><span class="syntax-comment">{ Todo começo merece um olá. }</span>
 
-  <section class="nitro-pascal-panel" aria-labelledby="nitro-pascal-example-title">
-    <h2 id="nitro-pascal-example-title">Primeiro programa</h2>
-    <p>Um exemplo simples em Pascal para abrir os trabalhos.</p>
-    <pre tabindex="0" aria-label="Exemplo de código Pascal"><code>program OlaNitro;
+<span class="syntax-keyword">program</span> OlaNitro;
 
-begin
-  WriteLn('Olá, Nitro Pascal!');
-end.</code></pre>
-  </section>
+<span class="syntax-keyword">begin</span>
+  WriteLn(<span class="syntax-string">'Olá, Nitro Pascal!'</span>);
+<span class="syntax-keyword">end</span>.</code></pre>
+          <div class="dos-editor-status"><span>01:01</span><span>Insert</span><span>UTF-8</span></div>
+        </section>
 
-  <section class="nitro-pascal-panel" aria-labelledby="nitro-pascal-next-title">
-    <h2 id="nitro-pascal-next-title">O que vem por aqui</h2>
-    <p>Introdução, exemplos e notas de desenvolvimento serão adicionados aos poucos.</p>
-  </section>
-</div>
+        <aside id="sobre" class="dos-window dos-about" aria-labelledby="nitro-pascal-next-title">
+          <div class="dos-titlebar"><span aria-hidden="true">[■]</span><h2 id="nitro-pascal-next-title">LEIA-ME</h2><span aria-hidden="true">↕</span></div>
+          <div class="dos-window-body">
+            <p class="dos-label">STATUS: EM CONSTRUÇÃO</p>
+            <p>Por enquanto, um começo. Este cantinho vai crescer um programa por vez.</p>
+            <h3>No disquete</h3>
+            <ul>
+              <li>Introdução ao Pascal</li>
+              <li>Exemplos comentados</li>
+              <li>Notas de desenvolvimento</li>
+            </ul>
+            <p class="dos-muted">Conteúdos em preparação.</p>
+          </div>
+        </aside>
+      </div>
+      <p class="dos-session" aria-label="Estado da página">Nitro Pascal <span aria-hidden="true">│</span> modo texto <span aria-hidden="true">│</span> pronto para começar</p>
+    </main>
+
+    <footer class="dos-footer"><span><strong>Olá!</strong> Bem-vindo ao modo texto.</span><a href="#inicio">↑ Voltar ao início</a></footer>
+  </div>
+</body>
+</html>
 {{end}}
