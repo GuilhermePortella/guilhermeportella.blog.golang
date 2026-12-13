@@ -32,6 +32,35 @@
     element.classList.toggle("is-hidden", hidden);
   }
 
+  function setupHomeKeys() {
+    if (!document.querySelector(".home-page")) return;
+
+    let sequence = "";
+    let last = 0;
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Shift") return;
+      if (event.defaultPrevented || event.isComposing || event.repeat ||
+          event.ctrlKey || event.metaKey || event.altKey ||
+          event.target.isContentEditable ||
+          event.target.closest("input, textarea, select, [role=textbox], dialog, [role=dialog]") ||
+          !/^[a-z]$/i.test(event.key)) {
+        sequence = "";
+        return;
+      }
+
+      if (event.timeStamp - last > 1500) sequence = "";
+      last = event.timeStamp;
+      sequence = (sequence + event.key.toLowerCase()).slice(-5);
+      if (sequence.length !== 5) return;
+
+      const value = Array.from(sequence).reduce((n, c) => n * 26 + c.charCodeAt(0) - 97, 0);
+      if (value === 9045596) {
+        window.location.assign(siteBasePath + "/" + sequence + "/");
+        sequence = "";
+      }
+    });
+  }
+
   function setupNotFoundPath() {
     const pathLabel = document.querySelector("[data-not-found-path]");
 
@@ -5174,6 +5203,7 @@
     motion.addEventListener("change", syncAnimation);
   }
 
+  setupHomeKeys();
   setupNotFoundPath();
   setupErrorPage();
   setupServiceWorker();

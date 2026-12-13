@@ -14,7 +14,7 @@ const defaultSiteURL = "https://guilhermeportella.github.io"
 
 func shouldIndexRoute(route string) bool {
 	switch route {
-	case "/404", "/erro", "/articles", "/games", "/projects", "/curiosidades/rick-and-morty":
+	case "/turbo", "/404", "/erro", "/articles", "/games", "/projects", "/curiosidades/rick-and-morty":
 		return false
 	default:
 		return true

@@ -23,6 +23,7 @@ import (
 )
 
 var staticPageRoutes = map[string]struct{}{
+	"/turbo":                           {},
 	"/curiosidades/formiga-de-langton": {},
 	"/cookies":                         {},
 	"/privacidade":                     {},

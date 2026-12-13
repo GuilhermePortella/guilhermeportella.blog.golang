@@ -72,6 +72,14 @@ func NewRouter(options RouterOptions, logger *slog.Logger) (http.Handler, error)
 	mux.HandleFunc("GET /404/{$}", notFoundPreviewHandler(renderer, logger))
 	mux.HandleFunc("GET /erro", errorPreviewHandler(renderer, logger))
 	mux.HandleFunc("GET /erro/{$}", errorPreviewHandler(renderer, logger))
+	nitroPascal := func(w http.ResponseWriter, r *http.Request) {
+		if err := renderer.Render(w, "nitro_pascal", nil); err != nil {
+			logger.Error("render Nitro Pascal", "error", err)
+			renderUnexpectedErrorPage(w, r, renderer, logger, http.StatusInternalServerError)
+		}
+	}
+	mux.HandleFunc("GET /turbo", nitroPascal)
+	mux.HandleFunc("GET /turbo/{$}", nitroPascal)
 	mux.HandleFunc("GET /healthz", healthHandler)
 	mux.HandleFunc("GET /readyz", readyHandler)
 	mux.HandleFunc("GET /service-worker.js", serviceWorkerHandler(options.StaticDir))

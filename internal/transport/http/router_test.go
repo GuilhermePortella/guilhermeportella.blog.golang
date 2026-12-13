@@ -61,7 +61,7 @@ func TestNewRouterHome(t *testing.T) {
 		t.Fatalf("body contains external Google Fonts dependency")
 	}
 
-	if !strings.Contains(body, `<script src="/static/js/site.js?v=20261011-consent" defer></script>`) {
+	if !strings.Contains(body, `<script src="/static/js/site.js?v=20261212" defer></script>`) {
 		t.Fatalf("body does not contain footer script")
 	}
 

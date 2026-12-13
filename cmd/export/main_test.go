@@ -69,6 +69,7 @@ func TestShouldExportRoute(t *testing.T) {
 		want  bool
 	}{
 		{route: "/", want: true},
+		{route: "/turbo", want: true},
 		{route: "/404", want: true},
 		{route: "/erro", want: true},
 		{route: "/astronomia", want: true},
@@ -580,6 +581,7 @@ func TestShouldIndexRoute(t *testing.T) {
 		{route: "/blog", want: true},
 		{route: "/blog/um-post", want: true},
 		{route: "/jogos/snake", want: true},
+		{route: "/turbo", want: false},
 		{route: "/404", want: false},
 		{route: "/erro", want: false},
 		{route: "/articles", want: false},

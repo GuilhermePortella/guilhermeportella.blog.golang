@@ -6,7 +6,6 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
-	"time"
 )
 
 func TestNitroPascalTemplateRendersStandaloneRetroPage(t *testing.T) {
@@ -14,21 +13,19 @@ func TestNitroPascalTemplateRendersStandaloneRetroPage(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	data := newHomePageData(time.Date(2026, time.December, 6, 0, 0, 0, 0, time.UTC), "")
-	data.Title = "Nitro Pascal"
-	data.Description = "Exemplos e experimentos em Pascal."
 	recorder := httptest.NewRecorder()
-	if err := renderer.Render(recorder, "nitro_pascal", data); err != nil {
+	if err := renderer.Render(recorder, "nitro_pascal", nil); err != nil {
 		t.Fatalf("render Nitro Pascal: %v", err)
 	}
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("status = %d, want 200", recorder.Code)
 	}
 	for _, expected := range []string{
-		`<h1 id="nitro-pascal-title">Nitro Pascal</h1>`,
+		`<h1>Nitro Pascal</h1>`,
 		`/static/css/pages/nitro-pascal.css`,
 		`OlaNitro;`,
-		`STATUS: EM CONSTRUÇÃO`,
+		`<textarea id="editor"`,
+		`/static/js/nitro-pascal.js`,
 		`class="dos-menu"`,
 		`<footer`,
 	} {
@@ -43,7 +40,18 @@ func TestNitroPascalTemplateRendersStandaloneRetroPage(t *testing.T) {
 	}
 }
 
-func TestNitroPascalHasNoPublicRoute(t *testing.T) {
+func TestNitroPascalCommand(t *testing.T) {
+	handler := newTestRouter(t)
+	for _, path := range []string{"/turbo", "/turbo/"} {
+		recorder := httptest.NewRecorder()
+		handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, path, nil))
+		if recorder.Code != http.StatusOK || !strings.Contains(recorder.Body.String(), `<textarea id="editor"`) {
+			t.Errorf("%s did not open Nitro Pascal", path)
+		}
+	}
+}
+
+func TestNitroPascalHasNoNamedRoute(t *testing.T) {
 	handler := newTestRouter(t)
 	for _, path := range []string{"/nitro-pascal", "/nitro-pascal/", "/nitro_pascal", "/nitro_pascal/"} {
 		t.Run(path, func(t *testing.T) {
