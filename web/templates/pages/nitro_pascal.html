@@ -4,70 +4,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Um espaço para explorar Pascal, reunir exemplos e registrar experimentos.">
   <meta name="robots" content="noindex, nofollow">
   <title>Nitro Pascal</title>
+  <meta name="description" content="Editor retrô para experimentar Pascal no navegador.">
+  <link rel="canonical" href="https://guilhermeportella.github.io/turbo/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Guilherme Portella">
+  <meta property="og:title" content="Nitro Pascal">
+  <meta property="og:description" content="Editor retrô para experimentar Pascal no navegador.">
+  <meta property="og:url" content="https://guilhermeportella.github.io/turbo/">
+  <meta property="og:image" content="https://guilhermeportella.github.io/static/images/social-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nitro Pascal">
+  <meta name="twitter:description" content="Editor retrô para experimentar Pascal no navegador.">
+  <meta name="twitter:image" content="https://guilhermeportella.github.io/static/images/social-default.png">
   <link rel="stylesheet" href="/static/css/pages/nitro-pascal.css">
+  <script defer src="/static/js/nitro-pascal.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#conteudo">Ir para o editor</a>
-  <div class="dos-desktop">
-    <header class="dos-menu">
-      <span class="dos-mark" aria-hidden="true">≡</span>
-      <nav aria-label="Navegação Nitro Pascal">
-        <a href="#inicio">Início</a>
-        <a href="#exemplo">Código</a>
-        <a href="#sobre">Sobre</a>
-      </nav>
-      <span class="dos-menu-label">NITRO PASCAL</span>
-    </header>
-
-    <main id="conteudo" class="dos-workspace">
-      <section id="inicio" class="dos-window dos-welcome" aria-labelledby="nitro-pascal-title">
-        <div class="dos-titlebar"><span aria-hidden="true">[■]</span><span>WELCOME.TXT</span><span aria-hidden="true">↕</span></div>
-        <div class="dos-window-body">
-          <p class="dos-kicker">PASCAL • CÓDIGO • EXPERIMENTOS</p>
-          <h1 id="nitro-pascal-title">Nitro Pascal</h1>
-          <p class="dos-tagline">Boas ideias também cabem em modo texto.</p>
-          <p>Um espaço para explorar Pascal, reunir exemplos e registrar experimentos. Entre, puxe uma cadeira e abra o editor.</p>
-          <p class="dos-prompt"><span aria-hidden="true">C:\NITRO&gt;</span> construindo o próximo programa<span class="dos-cursor" aria-hidden="true">█</span></p>
-        </div>
-      </section>
-
-      <div class="dos-columns">
-        <section id="exemplo" class="dos-window dos-editor" aria-labelledby="nitro-pascal-example-title">
-          <div class="dos-titlebar"><span aria-hidden="true">[■]</span><h2 id="nitro-pascal-example-title">OLA.PAS</h2><span aria-hidden="true">↕</span></div>
-          <div class="dos-editor-heading"><span>Primeiro programa</span><span>Pascal</span></div>
-          <pre tabindex="0" aria-label="Exemplo de código Pascal"><code><span class="syntax-comment">{ Todo começo merece um olá. }</span>
-
-<span class="syntax-keyword">program</span> OlaNitro;
-
-<span class="syntax-keyword">begin</span>
-  WriteLn(<span class="syntax-string">'Olá, Nitro Pascal!'</span>);
-<span class="syntax-keyword">end</span>.</code></pre>
-          <div class="dos-editor-status"><span>01:01</span><span>Insert</span><span>UTF-8</span></div>
-        </section>
-
-        <aside id="sobre" class="dos-window dos-about" aria-labelledby="nitro-pascal-next-title">
-          <div class="dos-titlebar"><span aria-hidden="true">[■]</span><h2 id="nitro-pascal-next-title">LEIA-ME</h2><span aria-hidden="true">↕</span></div>
-          <div class="dos-window-body">
-            <p class="dos-label">STATUS: EM CONSTRUÇÃO</p>
-            <p>Por enquanto, um começo. Este cantinho vai crescer um programa por vez.</p>
-            <h3>No disquete</h3>
-            <ul>
-              <li>Introdução ao Pascal</li>
-              <li>Exemplos comentados</li>
-              <li>Notas de desenvolvimento</li>
-            </ul>
-            <p class="dos-muted">Conteúdos em preparação.</p>
-          </div>
-        </aside>
+  <nav class="dos-menu" aria-label="Menu principal">
+    <details>
+      <summary>Arquivo</summary>
+      <div>
+        <button data-action="open">Abrir…  F3</button>
+        <button data-action="save">Salvar  F2</button>
+        <a href="/">Sair  Alt+X</a>
       </div>
-      <p class="dos-session" aria-label="Estado da página">Nitro Pascal <span aria-hidden="true">│</span> modo texto <span aria-hidden="true">│</span> pronto para começar</p>
-    </main>
+    </details>
+    <button data-action="run">Executar</button>
+    <button data-action="compile">Compilar</button>
+    <button data-action="output">Saída</button>
+    <button data-action="help">Ajuda</button>
+    <h1>Nitro Pascal</h1>
+  </nav>
+  <input hidden type="file" id="file" accept=".pas,.txt">
+  <main>
+    <fieldset>
+      <legend id="filename">OLA.PAS</legend>
+      <textarea id="editor" aria-label="Código Pascal" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" autofocus>program OlaNitro;
 
-    <footer class="dos-footer"><span><strong>Olá!</strong> Bem-vindo ao modo texto.</span><a href="#inicio">↑ Voltar ao início</a></footer>
-  </div>
+begin
+  WriteLn('Olá, Nitro Pascal!');
+  WriteLn('Meu primeiro programa em modo texto.');
+end.</textarea>
+      <div class="status"><span id="position"></span><span>INS</span><span>Pascal</span></div>
+    </fieldset>
+    <fieldset class="messages">
+      <legend>Mensagens</legend>
+      <output id="message">Edite o programa e pressione Ctrl+F9 para executar.</output>
+    </fieldset>
+  </main>
+  <footer>
+    <button data-action="help"><b>F1</b> Ajuda</button>
+    <button data-action="save"><b>F2</b> Salvar</button>
+    <button data-action="open"><b>F3</b> Abrir</button>
+    <button data-action="compile"><b>Alt+F9</b> Compilar</button>
+    <button data-action="run"><b>Ctrl+F9</b> Executar</button>
+    <button data-action="output"><b>Alt+F5</b> Saída</button>
+  </footer>
+  <dialog aria-labelledby="title">
+    <h2 id="title"></h2>
+    <pre id="screen"></pre>
+    <form method="dialog"><button>Esc · Voltar ao editor</button></form>
+  </dialog>
 </body>
 </html>
 {{end}}
