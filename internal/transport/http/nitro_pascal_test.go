@@ -45,6 +45,9 @@ func TestNitroPascalCommand(t *testing.T) {
 	for _, path := range []string{"/turbo", "/turbo/"} {
 		recorder := httptest.NewRecorder()
 		handler.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, path, nil))
+		if !strings.Contains(recorder.Header().Get("Content-Security-Policy"), "worker-src 'self' blob:") {
+			t.Errorf("%s blocks the isolated execution worker", path)
+		}
 		if recorder.Code != http.StatusOK || !strings.Contains(recorder.Body.String(), `<textarea id="editor"`) {
 			t.Errorf("%s did not open Nitro Pascal", path)
 		}

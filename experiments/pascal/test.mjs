@@ -59,6 +59,9 @@ try {
   const template = await readFile(new URL("../../web/templates/pages/nitro_pascal.html", import.meta.url), "utf8");
   const example = template.match(/<textarea[^>]*>([^]*?)<\/textarea>/)[1];
   assert.match(await run(example), /Olá, Nitro Pascal!/);
+  const primes = await run(await readFile(new URL("./primos.pas", import.meta.url), "utf8"));
+  assert.match(primes, /Total de primos: 25\nSoma dos primos: 1060\n/);
+  console.log(primes);
   const table = await run(`program Tabuada;
     var i: Integer;
     begin

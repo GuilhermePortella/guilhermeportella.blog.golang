@@ -24,7 +24,11 @@ func chain(handler http.Handler, middlewares ...middleware) http.Handler {
 func securityHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		header := w.Header()
-		header.Set("Content-Security-Policy", contentSecurityPolicy)
+		policy := contentSecurityPolicy
+		if r.URL.Path == "/turbo" || r.URL.Path == "/turbo/" {
+			policy += "; worker-src 'self' blob:"
+		}
+		header.Set("Content-Security-Policy", policy)
 		header.Set("Cross-Origin-Embedder-Policy", "credentialless")
 		header.Set("Cross-Origin-Opener-Policy", "same-origin")
 		header.Set("Cross-Origin-Resource-Policy", "cross-origin")
