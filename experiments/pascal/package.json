@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@live-codes/pascal-wasm": "0.1.0",
+    "playwright-core": "1.56.1"
+  }
+}
