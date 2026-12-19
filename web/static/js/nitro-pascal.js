@@ -1,38 +1,52 @@
 "use strict";
 
-// Pequeno interpretador de saída textual. O código do editor nunca vira JavaScript.
+const assets = new URL("../", document.currentScript.src);
+
 function compilePascal(source) {
-  let offset = 0;
-  const instructions = [];
-  function take(pattern) {
-    pattern.lastIndex = offset;
-    const match = pattern.exec(source);
-    if (match) offset = pattern.lastIndex;
-    return match;
-  }
-  function skip() {
-    take(/(?:\s|\{[^}]*\})*/y);
-  }
-  function fail(reason) {
-    const line = source.slice(0, offset).split("\n").length;
-    throw new Error("Linha " + line + " — " + reason);
-  }
-  skip();
-  if (!take(/program\s+[a-z_]\w*\s*;/iy)) fail("Esperado: program Nome;");
-  skip();
-  if (!take(/begin\b/iy)) fail("Esperado: begin");
-  skip();
-  while (!take(/end\s*\./iy)) {
-    const call = take(/(writeln|write)\s*\(\s*'((?:''|[^'\r\n])*)'\s*\)/iy);
-    if (!call) fail("Use Write('texto'), WriteLn('texto') ou end.");
-    instructions.push(call[2].replaceAll("''", "'") + (/ln$/i.test(call[1]) ? "\n" : ""));
-    skip();
-    if (!take(/;/y) && !take(/(?=end\b)/iy)) fail("Falta um ponto e vírgula.");
-    skip();
-  }
-  skip();
-  if (offset !== source.length) fail("Texto inesperado após end.");
-  return instructions.join("");
+  return new Promise((resolve, reject) => {
+    const worker = new Worker(new URL("vendor/pas2js/compiler.js", assets), { type: "module" });
+    const timer = setTimeout(() => fail("Tempo de compilação esgotado."), 30000);
+    function stop() {
+      clearTimeout(timer);
+      worker.terminate();
+    }
+    function fail(reason) {
+      stop();
+      reject(new Error(reason));
+    }
+    worker.onerror = () => fail("Não foi possível carregar o compilador.");
+    worker.onmessage = ({ data }) => {
+      stop();
+      if (data.js) return resolve(data.js);
+      const error = data.errors?.find(e => ["error", "fatal"].includes(e.severity));
+      reject(new Error(error ? `Linha ${error.line}, coluna ${error.column} — ${error.message}`
+        : data.failure || "Erro de compilação."));
+    };
+    worker.postMessage(source);
+  });
+}
+
+function executePascal(js) {
+  return new Promise((resolve, reject) => {
+    const frame = document.createElement("iframe");
+    frame.hidden = true;
+    frame.sandbox = "allow-scripts";
+    const channel = new MessageChannel();
+    function finish({ output, failure }) {
+      clearTimeout(timer);
+      channel.port1.close();
+      frame.remove();
+      if (failure) reject(new Error(failure));
+      else resolve(output);
+    }
+    const timer = setTimeout(() => finish({ failure: "Tempo de execução esgotado." }), 5000);
+    channel.port1.onmessage = e => finish(e.data);
+    frame.onload = () => frame.contentWindow.postMessage(js, "*", [channel.port2]);
+    frame.srcdoc = `<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; worker-src blob:">
+      <script src="${new URL("js/nitro-runner.js", assets)}"></script>`;
+    document.body.append(frame);
+  });
 }
 
 function startNitro() {
@@ -55,23 +69,35 @@ function startNitro() {
     document.querySelector("#screen").textContent = text;
     dialog.showModal();
   }
-  function compile(run) {
+  let busy = false;
+  async function compile(run) {
+    if (busy) return;
+    if (new Blob([editor.value]).size > 65536) {
+      message.textContent = "O programa excede 64 KiB.";
+      return;
+    }
+    busy = true;
+    message.textContent = "Compilando com Pas2JS…";
     editor.focus();
     try {
-      const result = compilePascal(editor.value);
+      const result = await compilePascal(editor.value);
       message.textContent = "Compilação concluída. Nenhum erro.";
       if (run) {
-        lastOutput = result;
+        message.textContent = "Executando…";
+        lastOutput = await executePascal(result);
+        message.textContent = "Execução concluída.";
         actions.output();
       }
     } catch (error) {
       message.textContent = error.message;
+    } finally {
+      busy = false;
     }
   }
   const actions = {
     help: () => show("Nitro Pascal · Ajuda",
       "Escreva um programa com program Nome; begin ... end.\n\n" +
-      "Esta versão aceita Write('texto') e WriteLn('texto'). WriteLn pula uma linha. Use duas aspas simples para escrever uma apóstrofe.\n\n" +
+      "Pas2JS aceita variáveis, cálculos e laços. Use WriteLn para exibir resultados. Limites de 64 KiB de código e 2 segundos de execução.\n\n" +
       "F2 baixa o arquivo .PAS. F3 abre um arquivo local. Alt+F9 verifica o código. Ctrl+F9 executa. Alt+F5 mostra a última saída. Alt+X volta ao blog."),
     output: () => show("Saída do programa", lastOutput),
     compile: () => compile(false),
@@ -134,5 +160,4 @@ function startNitro() {
   position();
 }
 
-if (typeof document !== "undefined") startNitro();
-if (typeof module !== "undefined") module.exports = { compilePascal };
+startNitro();
