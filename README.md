@@ -179,6 +179,7 @@ As decisoes arquiteturais ficam em `docs/adr/`.
 - `docs/adr/0003-conteudo-markdown-sanitizado.md`: artigos e notas em Markdown com frontmatter e HTML sanitizado.
 - `docs/adr/0004-export-estatico-para-github-pages.md`: export de rotas HTML, assets, sitemap, robots e feed para GitHub Pages.
 - `docs/adr/0005-integracoes-client-side-com-apis-publicas.md`: integracoes frontend com APIs publicas, dados pregerados e CSP explicita.
+- [ADR 0006 — Nitro Pascal](docs/adr/0006-nitro-pascal.md) descreve o atalho de teclado, a compilação no navegador, o isolamento da execução e os testes da IDE.
 
 ## Rotas
 
