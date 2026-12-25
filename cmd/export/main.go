@@ -391,7 +391,7 @@ func normalizeInternalRoute(raw string) (string, bool) {
 	}
 
 	if parsed.Scheme != "" || parsed.Host != "" {
-		if parsed.Host != "guilhermeportella.github.io" {
+		if parsed.Host != "www.guilhermeportella.com.br" && parsed.Host != "guilhermeportella.github.io" {
 			return "", false
 		}
 	}

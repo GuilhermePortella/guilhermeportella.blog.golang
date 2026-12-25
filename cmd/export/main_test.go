@@ -44,7 +44,8 @@ func TestNormalizeInternalRoute(t *testing.T) {
 		{name: "root", raw: "/", want: "/", ok: true},
 		{name: "trailing slash", raw: "/blog/um-post/", want: "/blog/um-post", ok: true},
 		{name: "query and fragment", raw: "/blog/um-post?utm=1#titulo", want: "/blog/um-post", ok: true},
-		{name: "same site absolute", raw: "https://guilhermeportella.github.io/notas", want: "/notas", ok: true},
+		{name: "legacy site absolute", raw: "https://guilhermeportella.github.io/notas", want: "/notas", ok: true},
+		{name: "same site absolute", raw: "https://www.guilhermeportella.com.br/notas", want: "/notas", ok: true},
 		{name: "external absolute", raw: "https://example.com/notas", ok: false},
 		{name: "anchor", raw: "#blog", ok: false},
 		{name: "relative", raw: "blog/um-post", ok: false},
@@ -336,7 +337,7 @@ func TestExportedSiteHasNoBrokenLocalReferences(t *testing.T) {
 		}
 
 		for _, legacy := range []string{
-			"https://guilhermeportella.github.io/guilhermeportella.blog.golang",
+			"https://www.guilhermeportella.com.br/guilhermeportella.blog.golang",
 			"estado-de-espirito",
 		} {
 			if bytes.Contains(raw, []byte(legacy)) {
@@ -431,7 +432,7 @@ func TestExportedSiteHasSEOContracts(t *testing.T) {
 		}
 
 		canonical, err := url.Parse(meta.CanonicalURL)
-		if err != nil || canonical.Scheme != "https" || canonical.Host != "guilhermeportella.github.io" {
+		if err != nil || canonical.Scheme != "https" || canonical.Host != "www.guilhermeportella.com.br" {
 			t.Fatalf("%s canonical = %q, want absolute production HTTPS URL", filePath, meta.CanonicalURL)
 		}
 		if meta.OpenGraphURL != meta.CanonicalURL {
@@ -502,6 +503,14 @@ func TestExportedBlogArticlesHaveValidJSONLD(t *testing.T) {
 		if !ok || strings.TrimSpace(stringFromJSONLD(author["name"])) == "" {
 			t.Fatalf("%s JSON-LD author is missing name: %#v", filePath, data["author"])
 		}
+		if author["name"] == "Guilherme Portella" {
+			if author["@id"] != "https://www.guilhermeportella.com.br/about/#person" || author["url"] != "https://www.guilhermeportella.com.br/about/" {
+				t.Fatalf("%s author is not linked to the official profile: %#v", filePath, author)
+			}
+			if !strings.Contains(string(raw), `href="/about/" rel="author"`) {
+				t.Fatalf("%s is missing a visible author profile link", filePath)
+			}
+		}
 		checked++
 		return nil
 	})
@@ -544,8 +553,8 @@ func TestNormalizeSiteURL(t *testing.T) {
 		want    string
 		wantErr bool
 	}{
-		{raw: "https://guilhermeportella.github.io", want: "https://guilhermeportella.github.io"},
-		{raw: "https://guilhermeportella.github.io/", want: "https://guilhermeportella.github.io"},
+		{raw: "https://www.guilhermeportella.com.br", want: "https://www.guilhermeportella.com.br"},
+		{raw: "https://www.guilhermeportella.com.br/", want: "https://www.guilhermeportella.com.br"},
 		{raw: "https://example.com/site/", want: "https://example.com/site"},
 		{raw: "", wantErr: true},
 		{raw: "guilhermeportella.github.io", wantErr: true},
@@ -1176,7 +1185,7 @@ func localReferencePath(raw string) (string, bool) {
 		return "", false
 	}
 	if parsed.Scheme != "" || parsed.Host != "" {
-		if parsed.Scheme != "https" || parsed.Host != "guilhermeportella.github.io" {
+		if parsed.Scheme != "https" || parsed.Host != "www.guilhermeportella.com.br" {
 			return "", false
 		}
 	}
@@ -1462,7 +1471,7 @@ func TestExportedPrivacyPageIsReachable(t *testing.T) {
 		`<h1 id="privacy-title">Política de privacidade</h1>`,
 		`mailto:guilhermeportella.dev@gmail.com`,
 		`localStorage`,
-		`https://guilhermeportella.github.io/privacidade/`,
+		`https://www.guilhermeportella.com.br/privacidade/`,
 	} {
 		if !strings.Contains(string(page), expected) {
 			t.Errorf("privacy page missing %q", expected)
@@ -1476,7 +1485,7 @@ func TestExportedPrivacyPageIsReachable(t *testing.T) {
 		t.Error("home footer does not link to privacy page")
 	}
 	locations := readSitemapLocations(t, filepath.Join(outputDir, "sitemap.xml"))
-	if !locations["https://guilhermeportella.github.io/privacidade/"] {
+	if !locations["https://www.guilhermeportella.com.br/privacidade/"] {
 		t.Error("sitemap does not include canonical privacy URL")
 	}
 }
@@ -1491,7 +1500,7 @@ func TestExportedCookiesPageIsReachable(t *testing.T) {
 		`<h1 id="cookies-title">Política de cookies</h1>`,
 		`mailto:guilhermeportella.dev@gmail.com`,
 		`localStorage`,
-		`https://guilhermeportella.github.io/cookies/`,
+		`https://www.guilhermeportella.com.br/cookies/`,
 	} {
 		if !strings.Contains(string(page), expected) {
 			t.Errorf("cookies page missing %q", expected)
@@ -1505,7 +1514,47 @@ func TestExportedCookiesPageIsReachable(t *testing.T) {
 		t.Error("home footer does not link to cookies page")
 	}
 	locations := readSitemapLocations(t, filepath.Join(outputDir, "sitemap.xml"))
-	if !locations["https://guilhermeportella.github.io/cookies/"] {
+	if !locations["https://www.guilhermeportella.com.br/cookies/"] {
 		t.Error("sitemap does not include canonical cookies URL")
+	}
+}
+
+func TestExportedAboutHasProfileIdentity(t *testing.T) {
+	outputDir := exportSiteForTest(t)
+	raw, err := os.ReadFile(filepath.Join(outputDir, "about", "index.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	root, err := html.Parse(bytes.NewReader(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	scripts := jsonLDScripts(root)
+	if len(scripts) != 1 {
+		t.Fatalf("profile JSON-LD count = %d", len(scripts))
+	}
+	var profile struct {
+		Type   string `json:"@type"`
+		URL    string `json:"url"`
+		Person struct {
+			ID     string   `json:"@id"`
+			Type   string   `json:"@type"`
+			Name   string   `json:"name"`
+			SameAs []string `json:"sameAs"`
+		} `json:"mainEntity"`
+	}
+	if err := json.Unmarshal([]byte(scripts[0]), &profile); err != nil {
+		t.Fatal(err)
+	}
+	if profile.Type != "ProfilePage" || profile.URL != "https://www.guilhermeportella.com.br/about/" || profile.Person.Type != "Person" || profile.Person.Name != "Guilherme Portella" || profile.Person.ID != profile.URL+"#person" {
+		t.Fatalf("invalid profile identity: %+v", profile)
+	}
+	if len(profile.Person.SameAs) != 2 {
+		t.Fatalf("unexpected profiles: %v", profile.Person.SameAs)
+	}
+	for _, link := range profile.Person.SameAs {
+		if !strings.Contains(string(raw), `href="`+link) {
+			t.Fatalf("profile %s is not visible on the page", link)
+		}
 	}
 }

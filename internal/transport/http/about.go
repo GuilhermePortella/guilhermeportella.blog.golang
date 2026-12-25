@@ -1,12 +1,14 @@
 package httptransport
 
 import (
+	"html/template"
 	"log/slog"
 	"net/http"
 	"time"
 )
 
 type aboutPageData struct {
+	JSONLD         template.JS
 	Title          string
 	Description    string
 	CanonicalURL   string
@@ -42,6 +44,7 @@ func aboutHandler(renderer *Renderer, logger *slog.Logger) http.HandlerFunc {
 
 func newAboutPageData(now time.Time, currentPath string) aboutPageData {
 	return aboutPageData{
+		JSONLD:        profileJSONLD(),
 		Title:         "Sobre",
 		Description:   "Perfil técnico de Guilherme Portella, com foco em carreira, engenharia de software e aprendizados de desenvolvimento web.",
 		CanonicalURL:  publicSiteURL + "/about/",

@@ -170,6 +170,10 @@ func defaultArticleJSONLD(article blogArticleFull, description string, canonical
 		},
 	}
 
+	if article.Author == "Guilherme Portella" {
+		data["author"] = sitePerson()
+	}
+
 	if article.DateAttr != "" {
 		data["datePublished"] = article.DateAttr
 		data["dateModified"] = article.DateAttr

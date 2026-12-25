@@ -24,7 +24,7 @@ keywords:
 seo:
   title: "Arquitetura de Software Moderna: Microserviços, Event-Driven, Observabilidade e FinOps"
   description: "Guia avançado para desenvolvedores sêniores sobre arquitetura moderna, DDD, Clean Architecture, SQS, Kafka, Serverless, FinOps e observabilidade com DataDog."
-  canonicalUrl: "https://guilhermeportella.github.io/blog/arquitetura-software-moderna-desenvolvedores"
+  canonicalUrl: "https://www.guilhermeportella.com.br/blog/arquitetura-software-moderna-desenvolvedores"
   image: "/images/diagrama_arquitetura.png"
   locale: "pt-BR"
 
@@ -36,10 +36,12 @@ jsonLd:
   "author":
     "@type": "Person"
     "name": "Guilherme Portella"
+    "@id": "https://www.guilhermeportella.com.br/about/#person"
+    "url": "https://www.guilhermeportella.com.br/about/"
   "publisher":
     "@type": "Organization"
     "name": "Guilherme Portella"
-    "url": "https://guilhermeportella.github.io/"
+    "url": "https://www.guilhermeportella.com.br/"
   "inLanguage": "pt-BR"
   "keywords": "Arquitetura de Software, Microserviços, Event-Driven, DDD, Clean Architecture, SQS, Kafka, Serverless, FinOps, Observabilidade, DataDog"
 ---

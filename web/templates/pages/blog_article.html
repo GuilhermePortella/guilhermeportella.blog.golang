@@ -25,7 +25,7 @@
         {{end}}
 
         <div class="article-meta">
-          <span>{{.Article.Author}}</span>
+          {{if eq .Article.Author "Guilherme Portella"}}<a href="/about/" rel="author">{{.Article.Author}}</a>{{else}}<span>{{.Article.Author}}</span>{{end}}
           <span aria-hidden="true">/</span>
           {{if .Article.DateAttr}}
           <time datetime="{{.Article.DateAttr}}">{{.Article.DateLabel}}</time>

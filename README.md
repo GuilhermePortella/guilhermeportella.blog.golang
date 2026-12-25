@@ -157,7 +157,9 @@ O build define `GOSUMDB=sum.golang.org` para verificar o checksum da toolchain
 baixada. Nao configure `GOSUMDB=off` nas variaveis do projeto na Vercel.
 
 Para que sitemap, robots e feed apontem para o dominio de producao, configure
-`SITE_URL` na Vercel. `SITE_BASE_PATH` deve ficar vazio para um dominio servido
+`SITE_URL=https://www.guilhermeportella.com.br` na Vercel (esse tambem e o valor
+padrao do exportador). Remova qualquer override antigo para o dominio GitHub Pages.
+`SITE_BASE_PATH` deve ficar vazio para um dominio servido
 na raiz. Configure `NASA_API_KEY` no ambiente Production da Vercel; a chave fica
 restrita ao build. A integracao e opcional por padrao (`NASA_DATA_REQUIRED=false`):
 se a NASA continuar indisponivel apos as tentativas, o export registra um aviso
@@ -168,6 +170,39 @@ regenerar os arquivos JSON da APOD com a configuracao atualizada.
 Para impedir publicacoes sem os dados da NASA, configure `NASA_DATA_REQUIRED=true`
 no ambiente da Vercel. Remova essa variavel ou defina `false` para permitir
 publicacoes durante falhas da API.
+
+## SEO e identidade
+
+O dominio canonico de producao e `https://www.guilhermeportella.com.br`.
+As paginas, imagens sociais e artigos apontam para esse dominio. A pagina
+`/about/` publica `ProfilePage` com uma entidade `Person`, identificada por
+`https://www.guilhermeportella.com.br/about/#person`. Os artigos de Guilherme
+Portella referenciam essa identidade e exibem um link de autoria para o perfil.
+Os perfis externos usados em `sameAs` tambem estao visiveis na pagina Sobre.
+
+O `robots.txt` gerado permite rastreamento para todos os agentes, incluindo
+Googlebot, Bingbot e OAI-SearchBot. Regras da hospedagem ou de firewall devem ser
+verificadas separadamente. Permitir acesso nao garante indexacao ou citacoes.
+
+Depois da publicacao:
+
+- Confirme que o ambiente nao sobrescreve `SITE_URL` com o dominio antigo.
+- Confira canonical, `og:url`, JSON-LD, `/robots.txt`, `/sitemap.xml` e `/feed.xml`
+  no dominio publico; os testes do exportador validam o padrao de producao.
+- Configure na hospedagem redirecionamentos permanentes das variantes do dominio
+  para o endereco oficial, preservando caminho e query. O dominio antigo do
+  GitHub Pages exige configuracao propria; alterar canonical nao cria redirects.
+- No Google Search Console, verifique a propriedade do dominio, envie o sitemap
+  e inspecione a home, `/about/` e um artigo. Confira a canonical escolhida pelo
+  Google e a elegibilidade para recursos de IA disponiveis na conta.
+- No Bing Webmaster Tools, envie o mesmo sitemap e acompanhe indexacao e citacoes.
+- Compare impressoes e cliques pelo nome e por temas tecnicos em periodos de
+  28 dias. Registre a data da publicacao para acompanhar a evolucao.
+
+As configuracoes de contas, DNS e redirecionamentos acima nao sao alteradas pelo
+exportador. `SITE_URL` personaliza sitemap, robots e feed; por si so, nao troca
+as canonicals dos templates. Ao migrar novamente de dominio, atualize tambem
+os metadados, a identidade e o frontmatter dos artigos.
 
 ## Arquitetura
 
