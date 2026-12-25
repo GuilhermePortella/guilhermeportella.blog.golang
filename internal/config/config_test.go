@@ -1,10 +1,41 @@
 package config
 
 import (
+	"os"
 	"strings"
 	"testing"
 	"time"
 )
+
+func TestExampleEnvironment(t *testing.T) {
+	clearEnv(t)
+	raw, err := os.ReadFile("../../.env.example")
+	if err != nil {
+		t.Fatal(err)
+	}
+	values := make(map[string]string)
+	for _, line := range strings.Split(string(raw), "\n") {
+		line = strings.TrimSpace(line)
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		key, value, ok := strings.Cut(line, "=")
+		if !ok {
+			t.Fatalf("invalid example environment entry: %q", line)
+		}
+		values[key] = value
+		t.Setenv(key, value)
+	}
+	if _, err := Load(); err != nil {
+		t.Fatalf("example environment must load successfully: %v", err)
+	}
+	if values["SITE_URL"] != "https://www.guilhermeportella.com.br" {
+		t.Fatalf("example SITE_URL = %q, want official production domain", values["SITE_URL"])
+	}
+	if basePath, exists := values["SITE_BASE_PATH"]; !exists || basePath != "" {
+		t.Fatalf("example SITE_BASE_PATH = %q (present=%v), want explicit empty path for the root domain", basePath, exists)
+	}
+}
 
 var envKeys = []string{
 	"APP_NAME",
