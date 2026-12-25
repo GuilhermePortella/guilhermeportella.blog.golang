@@ -11,7 +11,7 @@ import (
 	"strings"
 )
 
-const publicSiteURL = "https://guilhermeportella.github.io"
+const publicSiteURL = "https://www.guilhermeportella.com.br"
 
 type Renderer struct {
 	templates map[string]*template.Template

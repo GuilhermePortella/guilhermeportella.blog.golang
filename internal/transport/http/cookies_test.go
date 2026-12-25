@@ -18,7 +18,7 @@ func TestCookiesRoutes(t *testing.T) {
 			}
 			for _, expected := range []string{
 				`<h1 id="cookies-title">Política de cookies</h1>`,
-				`<link rel="canonical" href="https://guilhermeportella.github.io/cookies/">`,
+				`<link rel="canonical" href="https://www.guilhermeportella.com.br/cookies/">`,
 				`href="/privacidade/"`,
 				`data-consent-accept`,
 				`data-consent-reject`,

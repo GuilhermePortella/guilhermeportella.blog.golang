@@ -94,3 +94,11 @@ func TestBuildArticleJSONLDFillsMissingDefaultsForFrontmatterJSONLD(t *testing.T
 		}
 	}
 }
+
+func TestArticleDoesNotAttributeOtherAuthorsToSiteOwner(t *testing.T) {
+	data := defaultArticleJSONLD(blogArticleFull{Author: "Outro autor"}, "", "", "")
+	author := data["author"].(map[string]string)
+	if author["name"] != "Outro autor" || author["@id"] != "" || author["url"] != "" {
+		t.Fatalf("unexpected author identity: %#v", author)
+	}
+}

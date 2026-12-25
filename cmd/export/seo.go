@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-const defaultSiteURL = "https://guilhermeportella.github.io"
+const defaultSiteURL = "https://www.guilhermeportella.com.br"
 
 func shouldIndexRoute(route string) bool {
 	switch route {

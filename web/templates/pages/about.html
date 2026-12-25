@@ -1,5 +1,9 @@
 {{define "about"}}{{template "base" .}}{{end}}
 
+{{define "head-extra"}}
+  <script type="application/ld+json">{{.JSONLD}}</script>
+{{end}}
+
 {{define "content"}}
 <div class="about-page" aria-label="Sobre">
   <section class="about-hero" aria-labelledby="about-title">
@@ -9,7 +13,7 @@
     <div class="container about-hero__grid">
       <div class="about-hero__intro">
         <p class="about-eyebrow about-eyebrow--hero">perfil técnico</p>
-        <h1 id="about-title">Guilherme Portella em modo carreira.</h1>
+        <h1 id="about-title">Guilherme Portella, desenvolvedor back-end.</h1>
         <p class="about-hero__lead">Desenvolvedor focado em construir interfaces, APIs e sistemas web com clareza, consistência e uma quantidade saudável de desconfiança sobre código que "funciona na minha máquina".</p>
         <p class="about-hero__note">Este espaço reúne estudos, decisões técnicas, experimentos e aprendizados de carreira. O objetivo é documentar como penso software: com pragmatismo, curiosidade e testes suficientes para dormir sem abrir o notebook às 23h.</p>
 
@@ -104,6 +108,7 @@
       <div class="about-contact-actions" aria-label="Canais de contato">
         <a class="about-pill about-pill--email" href="mailto:guilhermeportella.dev@gmail.com">guilhermeportella.dev@gmail.com</a>
         <a class="about-pill about-pill--email" href="https://www.linkedin.com/in/myprofileguilhermeportella/?locale=pt-BR" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="about-pill about-pill--secondary" href="https://github.com/guilhermeportella" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
   </section>

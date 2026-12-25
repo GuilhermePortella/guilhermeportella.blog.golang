@@ -17,7 +17,7 @@ keywords:
 seo:
   title: "Monólito Modular vs Microsserviços — Agilidade, Escalabilidade e Trade-offs Arquiteturais"
   description: "Análise técnica aprofundada sobre Monólito Modular, comparando-o com Microsserviços em termos de desempenho, complexidade operacional, escalabilidade e estratégia de evolução arquitetural."
-  canonicalUrl: "https://guilhermeportella.github.io/blog/monolito-modular"
+  canonicalUrl: "https://www.guilhermeportella.com.br/blog/monolito-modular"
   image: "/images/monolito_modular.png"
   locale: "pt-BR"
 jsonLd:
@@ -28,10 +28,12 @@ jsonLd:
   "author":
     "@type": "Person"
     "name": "Guilherme Portella"
+    "@id": "https://www.guilhermeportella.com.br/about/#person"
+    "url": "https://www.guilhermeportella.com.br/about/"
   "publisher":
     "@type": "Organization"
     "name": "Guilherme Portella"
-    "url": "https://guilhermeportella.github.io/"
+    "url": "https://www.guilhermeportella.com.br/"
   "inLanguage": "pt-BR"
   "keywords": "Arquitetura de Software, Monólito Modular, Microsserviços, Escalabilidade, Agilidade, Engenharia de Software"
 ---
